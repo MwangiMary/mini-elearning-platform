@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - E-Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📚 EduLearn</div>
+            <div class="user-section" id="userSection">
+                <button class="btn btn-primary" onclick="showAuthModal('login')">Login</button>
+                <button class="btn btn-secondary" onclick="showAuthModal('signup')">Sign Up</button>
+            </div>
+        </header>
+
+        <div class="welcome-section" id="welcomeSection">
+            <h1>Start Your Learning Journey</h1>
+            <p>Master new skills with expert-led courses</p>
+            <button class="btn btn-primary" onclick="showAuthModal('signup')">Get Started Free</button>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalCourses">6</h3>
+                    <p>Total Courses</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="enrolledCount">0</h3>
+                    <p>Enrolled</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <button class="filter-btn active" onclick="filterCourses('all')">All</button>
+                <button class="filter-btn" onclick="filterCourses('beginner')">Beginner</button>
+                <button class="filter-btn" onclick="filterCourses('intermediate')">Intermediate</button>
+                <button class="filter-btn" onclick="filterCourses('advanced')">Advanced</button>
+                <button class="filter-btn" onclick="filterCourses('enrolled')">My Courses</button>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Welcome Back</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+            <div class="auth-switch">
+                <a onclick="switchAuthMode()">Switch to Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-modal" id="detailModal">
+        <div class="detail-content">
+            <div class="detail-header">
+                <h2 id="detailTitle"></h2>
+                <p id="detailMeta"></p>
+            </div>
+            <div class="detail-body">
+                <p id="detailDescription"></p>
+                <h3>Course Lessons</h3>
+                <ul class="lessons-list" id="detailLessons"></ul>
+            </div>
+            <div class="detail-footer">
+                <button class="btn btn-secondary" onclick="closeDetailModal()">Close</button>
+                <button class="btn btn-primary" id="enrollBtn" onclick="enrollCourse()">Enroll</button>
+                <button class="btn btn-success" id="completeBtn" onclick="completeCourse()">Mark Complete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
